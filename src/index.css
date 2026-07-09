@@ -1,0 +1,62 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@theme {
+  --color-bussal-ink: #14181B;
+  --color-bussal-cream: #F7F5F1;
+  --color-bussal-sand: #E7E1D6;
+  --color-bussal-gold: #B08D57;
+  --color-bussal-teal: #2F6E62;
+  --color-bussal-white: #FFFFFF;
+  --color-bussal-dark: #1B1B1B;
+
+  --font-display: "Noto Kufi Arabic", "Inter", sans-serif;
+  --font-body: "Inter", "Noto Kufi Arabic", sans-serif;
+
+  --radius-panel: 1.75rem;
+  --radius-pill: 999px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bussal-sand);
+  color: var(--color-bussal-ink);
+}
+
+[dir="rtl"] body {
+  font-family: var(--font-display);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-bussal-gold);
+  outline-offset: 2px;
+}
+
+/* Infinite marquee ticker, direction flips automatically with dir=rtl */
+@keyframes marquee-ltr {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+@keyframes marquee-rtl {
+  from { transform: translateX(0); }
+  to { transform: translateX(50%); }
+}
+.marquee-track {
+  animation: marquee-ltr 22s linear infinite;
+}
+[dir="rtl"] .marquee-track {
+  animation-name: marquee-rtl;
+}
